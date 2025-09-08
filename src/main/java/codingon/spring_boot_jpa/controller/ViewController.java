@@ -28,4 +28,10 @@ public class ViewController {
     public String editUserForm() {
         return "userForm";
     }
+
+    // 실습 추가
+    @GetMapping("/board")
+    public String board() {
+        return "board";
+    }
 }

@@ -33,6 +33,18 @@ public class BoardService {
         return postDTOs;
     }
 
+    // 추가
+    public List<PostDTO> searchPosts(String keyword) {
+        List<Post> posts = boardRepository.findByTitleContainingOrWriterContainingOrContentContaining(keyword, keyword, keyword);
+
+        List<PostDTO> postDTOs = new ArrayList<>();
+        for (Post post: posts) {
+            postDTOs.add(convertToDto(post));
+        }
+
+        return postDTOs;
+    }
+
     public void createPost(PostDTO postDTO) {
         Post post = convertToEntity(postDTO);
         boardRepository.save(post);

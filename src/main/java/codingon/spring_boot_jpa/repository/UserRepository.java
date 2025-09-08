@@ -24,6 +24,14 @@ public interface UserRepository extends JpaRepository<User, Long> {
 //
 //    // 3. 이름이 존재하는지
 //    boolean existsByUsername(String username);
+//
+//    // !!! 주의 !!!
+//    // 임의의 메서드명 안 됨
+//    // Spring Data JPA의 “파생(derived) 쿼리”는 정해진 네이밍 규칙을 따라야 스프링이 메서드명을 파싱해 쿼리를 자동 생성
+//    // 주요 패턴
+//    // {find|read|get|query|count|exists}By + 엔티티의 필드명 + {키워드} + And/Or … + OrderBy{필드}{Asc|Desc}
+//    // ㄴ Containing은 필드명 뒤임
+//    // 완전히 자유로운 메소드명 쓰고싶음 직접 쿼리 써야.. 아래처럼
 
     // case2. @Query 어노테이션 사용
     // - JpaRepository 인터페이스에 내장된 메소드만으론 해결 안 되는 경우 (raw query 작성해야)

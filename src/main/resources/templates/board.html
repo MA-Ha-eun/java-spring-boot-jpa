@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Board</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="/user.css">
+</head>
+<body>
+<h1>게시판</h1>
+<div class="btn-container">
+    <div class="search-section">
+        <input type="text" id="SearchPosts" placeholder="게시물 검색 (제목/내용/작성자명)">
+        <button onclick="searchPosts()" class="btn">검색</button>
+    </div>
+</div>
+
+<table id="postTable">
+    <thead>
+    <tr>
+        <th>No</th>
+        <th>제목</th>
+        <th>내용</th>
+        <th>작성자</th>
+        <th>수정/삭제</th>
+    </tr>
+    </thead>
+    <tbody>
+    </tbody>
+</table>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        fetchBoard();
+    });
+
+    function fetchBoard() {
+        axios.get('/api/board')
+            .then(function (response) {
+                const board = response.data;
+                updateBoard(board);
+            })
+            .catch(function (error) {
+                console.error(error);
+            });
+    }
+
+    function searchPosts() {
+        const keyword = document.getElementById('SearchPosts').value;
+        axios.get(`/api/board/search?keyword=${keyword}`)
+            .then(function (response) {
+                const board = response.data;
+                updateBoard(board);
+            })
+            .catch(function (error) {
+                console.error('Error:', error);
+            });
+    }
+
+    function updateBoard(board) {
+        const tbody = document.querySelector('#postTable tbody');
+        tbody.innerHTML = '';
+        board.forEach(function(post) {
+            const row = `
+                <tr>
+                    <td>${post.no}</td>
+                    <td>${post.title}</td>
+                    <td>${post.content}</td>
+                    <td>${post.writer}</td>
+                    <td class="action-buttons">
+                        <a href="/board/${post.id}/edit" class="btn">수정</a>
+                        <button onClick="deletePost(${post.id})" class="btn btn-danger">삭제</button>
+                    </td>
+                </tr>
+            `;
+            tbody.innerHTML += row;
+        });
+    }
+
+    function deletePost(id) {
+        if (confirm('삭제하시겠습니까?')) {
+            axios.delete('/api/board/' + id)
+                .then(function (response) {
+                    fetchBoard();
+                })
+                .catch(function (error) {
+                    console.error(error);
+                });
+        }
+    }
+
+</script>
+
+</body>
+</html>

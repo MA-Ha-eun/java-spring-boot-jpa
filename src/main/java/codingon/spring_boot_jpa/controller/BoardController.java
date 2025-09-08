@@ -20,8 +20,14 @@ public class BoardController {
     }
 
     @GetMapping("/{writer}")
-    public List<PostDTO> getPost(@PathVariable String writer) {
+    public List<PostDTO> getPostByWriter(@PathVariable String writer) {
         return boardService.getPostByWriter(writer);
+    }
+
+    // 추가
+    @GetMapping("/search")
+    public List<PostDTO> searchPosts(@RequestParam String keyword) {
+        return boardService.searchPosts(keyword);
     }
 
     @PostMapping
